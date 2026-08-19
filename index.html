@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusOne - Smart Campus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" class="splash-screen">
+    <div class="splash-logo">🎓</div>
+    <h1>CampusOne</h1>
+    <p>Smart Campus • Smarter Students</p>
+    <div class="loader"></div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<section id="loginPage" class="auth-page hidden">
+    <div class="auth-card">
+        <div class="auth-logo">🎓</div>
+        <h1>Welcome Back!</h1>
+        <p>Login to your Smart Campus</p>
+
+        <form id="loginForm">
+            <label>Register Number</label>
+            <input type="text" id="registerNumber" placeholder="Enter Register Number" required>
+
+            <label>Password / PIN</label>
+            <input type="password" id="password" placeholder="Enter Password" required>
+
+            <div class="remember-row">
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+                <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="primary-btn">Login →</button>
+        </form>
+
+        <p class="demo-text">Demo: Enter any Register Number & Password</p>
+    </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h2>CampusOne</h2>
+                <span>Smart Campus</span>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-item active" onclick="showPage('home', this)">🏠 <span>Dashboard</span></button>
+            <button class="nav-item" onclick="showPage('academic', this)">📚 <span>Academic</span></button>
+            <button class="nav-item" onclick="showPage('notifications', this)">🔔 <span>Notifications</span></button>
+            <button class="nav-item" onclick="showPage('services', this)">🏫 <span>Campus Services</span></button>
+            <button class="nav-item" onclick="showPage('profile', this)">👤 <span>My Profile</span></button>
+            <button class="nav-item" onclick="showPage('help', this)">🆘 <span>Help & Emergency</span></button>
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">↪ Logout</button>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h3 id="pageTitle">Dashboard</h3>
+                <p id="dateText"></p>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" onclick="showPage('notifications')">🔔<span class="notification-dot"></span></button>
+                <div class="user-mini" onclick="showPage('profile')">
+                    <div class="avatar">SH</div>
+                    <div>
+                        <strong>Sri Hari</strong>
+                        <small>Student</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HOME -->
+        <section id="home" class="page active-page">
+
+            <div class="welcome">
+                <div>
+                    <p class="small-label">GOOD MORNING 👋</p>
+                    <h1>Welcome back, Sri Hari!</h1>
+                    <p>Here's what's happening on your campus today.</p>
+                </div>
+                <div class="welcome-icon">🎓</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon attendance">📊</div>
+                    <div>
+                        <span>Attendance</span>
+                        <h2>86%</h2>
+                    </div>
+                    <small class="positive">+4% this month</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon marks">⭐</div>
+                    <div>
+                        <span>Average Marks</span>
+                        <h2>82%</h2>
+                    </div>
+                    <small class="positive">Good performance</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon tasks">📝</div>
+                    <div>
+                        <span>Pending Tasks</span>
+                        <h2>03</h2>
+                    </div>
+                    <small class="warning">Due this week</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon events">📅</div>
+                    <div>
+                        <span>Upcoming Events</span>
+                        <h2>05</h2>
+                    </div>
+                    <small>View events</small>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <!-- TIMETABLE -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Today's Timetable</h2>
+                            <p>Wednesday, August 19</p>
+                        </div>
+                        <button class="text-btn" onclick="showPage('academic')">View All</button>
+                    </div>
+
+                    <div class="timetable">
+
+                        <div class="class-row current">
+                            <div class="time">09:00<br><small>10:00</small></div>
+                            <div class="class-info">
+                                <strong>Artificial Intelligence</strong>
+                                <span>Dr. Kumar • Room 204</span>
+                            </div>
+                            <span class="live">LIVE</span>
+                        </div>
+
+                        <div class="class-row">
+                            <div class="time">10:00<br><small>11:00</small></div>
+                            <div class="class-info">
+                                <strong>Database Management</strong>
+                                <span>Ms. Priya • Lab 2</span>
+                            </div>
+                        </div>
+
+                        <div class="class-row">
+                            <div class="time">11:15<br><small>12:15</small></div>
+                            <div class="class-info">
+                                <strong>Web Technology</strong>
+                                <span>Mr. Arun • Room 301</span>
+                            </div>
+                        </div>
+
+                        <div class="class-row">
+                            <div class="time">01:30<br><small>02:30</small></div>
+                            <div class="class-info">
+                                <strong>Computer Networks</strong>
+                                <span>Dr. Ravi • Room 205</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- QUICK SERVICES -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Quick Services</h2>
+                            <p>Access campus services</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-grid">
+                        <button onclick="showPage('academic')" class="quick-item">
+                            <span>📚</span>
+                            Academic
+                        </button>
+
+                        <button onclick="showPage('services')" class="quick-item">
+                            <span>🚌</span>
+                            Bus Tracking
+                        </button>
+
+                        <button onclick="showPage('services')" class="quick-item">
+                            <span>🗺️</span>
+                            Campus Map
+                        </button>
+
+                        <button onclick="openChat()" class="quick-item">
+                            <span>🤖</span>
+                            AI Assistant
+                        </button>
+
+                        <button onclick="showPage('notifications')" class="quick-item">
+                            <span>📢</span>
+                            Announcements
+                        </button>
+
+                        <button onclick="showPage('help')" class="quick-item">
+                            <span>🆘</span>
+                            Emergency
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SMART FEATURES -->
+            <div class="section-heading">
+                <h2>Smart Campus Features</h2>
+                <p>Technology that makes campus life easier</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Campus Assistant</h3>
+                    <p>Get instant answers about campus, academics and services.</p>
+                    <button onclick="openChat()">Ask AI →</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Smart Navigation</h3>
+                    <p>Find classrooms, labs, library and other campus locations.</p>
+                    <button onclick="showPage('services')">Open Map →</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚌</div>
+                    <h3>Live Bus Tracking</h3>
+                    <p>Check college bus routes and estimated arrival time.</p>
+                    <button onclick="showPage('services')">Track Bus →</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ACADEMIC -->
+        <section id="academic" class="page">
+
+            <div class="section-heading">
+                <h1>Academic</h1>
+                <p>Manage your academic information</p>
+            </div>
+
+            <div class="academic-grid">
+
+                <div class="academic-card">
+                    <span class="big-icon">📊</span>
+                    <h2>Attendance</h2>
+                    <div class="progress">
+                        <div style="width:86%"></div>
+                    </div>
+                    <strong>86%</strong>
+                    <p>Overall attendance</p>
+                </div>
+
+                <div class="academic-card">
+                    <span class="big-icon">⭐</span>
+                    <h2>Internal Marks</h2>
+                    <h1>82%</h1>
+                    <p>Current average</p>
+                    <button class="outline-btn">View Marks</button>
+                </div>
+
+                <div class="academic-card">
+                    <span class="big-icon">📝</span>
+                    <h2>Assignments</h2>
+                    <h1>3</h1>
+                    <p>Pending assignments</p>
+                    <button class="outline-btn">View Tasks</button>
+                </div>
+
+                <div class="academic-card">
+                    <span class="big-icon">📅</span>
+                    <h2>Examination</h2>
+                    <h3>Next Exam</h3>
+                    <strong>25 Aug 2026</strong>
+                    <p>Web Technology</p>
+                    <button class="outline-btn">Exam Schedule</button>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Weekly Timetable</h2>
+                        <p>Your class schedule</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>09:00</th>
+                                <th>10:00</th>
+                                <th>11:15</th>
+                                <th>01:30</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Monday</td>
+                                <td>AI</td>
+                                <td>DBMS</td>
+                                <td>WT</td>
+                                <td>CN</td>
+                            </tr>
+                            <tr>
+                                <td>Tuesday</td>
+                                <td>OS</td>
+                                <td>AI</td>
+                                <td>DBMS</td>
+                                <td>Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td>AI</td>
+                                <td>DBMS</td>
+                                <td>WT</td>
+                                <td>CN</td>
+                            </tr>
+                            <tr>
+                                <td>Thursday</td>
+                                <td>CN</td>
+                                <td>OS</td>
+                                <td>AI</td>
+                                <td>Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Friday</td>
+                                <td>WT</td>
+                                <td>AI</td>
+                                <td>OS</td>
+                                <td>DBMS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section id="notifications" class="page">
+
+            <div class="section-heading">
+                <h1>Notifications</h1>
+                <p>Stay updated with campus announcements</p>
+            </div>
+
+            <div class="notification-list">
+
+                <div class="notification-card unread">
+                    <div class="notification-icon blue">📢</div>
+                    <div>
+                        <h3>Campus Announcement</h3>
+                        <p>Independence Day celebration will be conducted on August 15.</p>
+                        <small>2 hours ago</small>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+
+                <div class="notification-card">
+                    <div class="notification-icon purple">🎓</div>
+                    <div>
+                        <h3>Placement Update</h3>
+                        <p>New placement opportunity available for final year students.</p>
+                        <small>Yesterday</small>
+                    </div>
+                </div>
+
+                <div class="notification-card">
+                    <div class="notification-icon green">📝</div>
+                    <div>
+                        <h3>Assignment Reminder</h3>
+                        <p>Web Technology assignment submission deadline is tomorrow.</p>
+                        <small>Yesterday</small>
+                    </div>
+                </div>
+
+                <div class="notification-card">
+                    <div class="notification-icon orange">📅</div>
+                    <div>
+                        <h3>Department Event</h3>
+                        <p>Technical symposium registration is now open.</p>
+                        <small>2 days ago</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CAMPUS SERVICES -->
+        <section id="services" class="page">
+
+            <div class="section-heading">
+                <h1>Campus Services</h1>
+                <p>Everything you need around campus</p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <span>📚</span>
+                    <h2>Library</h2>
+                    <p>Search books and check availability.</p>
+                    <button onclick="serviceAlert('Library')">Open Service</button>
+                </div>
+
+                <div class="service-card">
+                    <span>🚌</span>
+                    <h2>Bus Tracking</h2>
+                    <p>Check bus routes and estimated arrival.</p>
+                    <button onclick="trackBus()">Track Bus</button>
+                </div>
+
+                <div class="service-card">
+                    <span>🗺️</span>
+                    <h2>Campus Map</h2>
+                    <p>Find buildings, classrooms and facilities.</p>
+                    <button onclick="openMap()">View Map</button>
+                </div>
+
+                <div class="service-card">
+                    <span>🍴</span>
+                    <h2>Canteen</h2>
+                    <p>View food menu and campus canteen details.</p>
+                    <button onclick="serviceAlert('Canteen')">View Menu</button>
+                </div>
+
+                <div class="service-card">
+                    <span>🏠</span>
+                    <h2>Hostel</h2>
+                    <p>Hostel information and maintenance requests.</p>
+                    <button onclick="serviceAlert('Hostel')">Open Service</button>
+                </div>
+
+                <div class="service-card">
+                    <span>💬</span>
+                    <h2>Complaint / Feedback</h2>
+                    <p>Submit your feedback or campus complaint.</p>
+                    <button onclick="openFeedback()">Submit</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="page">
+
+            <div class="section-heading">
+                <h1>My Profile</h1>
+                <p>Student information</p>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-header">
+                    <div class="profile-avatar">SH</div>
+                    <div>
+                        <h1>Sri Hari</h1>
+                        <p>Computer Science & Engineering</p>
+                        <span class="status-badge">● Active Student</span>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="detail">
+                        <span>Register Number</span>
+                        <strong>23CSE101</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Department</span>
+                        <strong>CSE</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Year</span>
+                        <strong>III Year</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Email</span>
+                        <strong>srihari@example.com</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>College</span>
+                        <strong>Sir Isaac Newton College</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Academic Year</span>
+                        <strong>2026–2027</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HELP -->
+        <section id="help" class="page">
+
+            <div class="section-heading">
+                <h1>Help & Emergency</h1>
+                <p>Quick access to important support</p>
+            </div>
+
+            <div class="emergency-banner">
+                <div>
+                    <h2>🚨 Emergency Assistance</h2>
+                    <p>If you are facing an emergency, contact the appropriate campus authority immediately.</p>
+                </div>
+                <button onclick="emergencyAlert()">Emergency</button>
+            </div>
+
+            <div class="help-grid">
+
+                <div class="help-card">
+                    <span>🛡️</span>
+                    <h2>Campus Security</h2>
+                    <p>Contact campus security for immediate assistance.</p>
+                    <button onclick="callSupport('Campus Security')">Contact</button>
+                </div>
+
+                <div class="help-card">
+                    <span>🏢</span>
+                    <h2>College Office</h2>
+                    <p>Get administrative support and information.</p>
+                    <button onclick="callSupport('College Office')">Contact</button>
+                </div>
+
+                <div class="help-card">
+                    <span>💻</span>
+                    <h2>Technical Support</h2>
+                    <p>Get help with application and technical issues.</p>
+                    <button onclick="callSupport('Technical Support')">Contact</button>
+                </div>
+
+                <div class="help-card">
+                    <span>❓</span>
+                    <h2>FAQ</h2>
+                    <p>Find answers to frequently asked questions.</p>
+                    <button onclick="serviceAlert('FAQ')">View FAQ</button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- AI CHATBOT -->
+<div id="chatbot" class="chatbot hidden">
+
+    <div class="chat-header">
+        <div>
+            <strong>🤖 Campus AI Assistant</strong>
+            <small>Always here to help</small>
+        </div>
+        <button onclick="closeChat()">×</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+        <div class="bot-message">
+            Hello! 👋 I'm your Campus AI Assistant. How can I help you?
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Ask something...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+    <div class="modal-box">
+        <button class="close-modal" onclick="closeModal()">×</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
